@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oscillations Summary Notes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #e6f0fa 0%, #f4f8ff 100%);
+            color: #333;
+            position: relative;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: 'Ritesh_Das_Notes';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            font-size: 50px;
+            color: #0B63D0;
+            transform: rotate(-45deg);
+            background: repeating-linear-gradient(45deg, transparent, transparent 100px, rgba(11, 99, 208, 0.1) 100px, rgba(11, 99, 208, 0.1) 200px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2 {
+            color: #0B63D0;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.6em;
+            margin-top: 30px;
+            border-bottom: 1px solid #0B63D0;
+            padding-bottom: 5px;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .toc summary {
+            font-weight: 600;
+            color: #0B63D0;
+            cursor: pointer;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding: 0 0 0 20px;
+        }
+
+        .toc li {
+            margin: 8px 0;
+        }
+
+        .toc a {
+            color: #0B63D0;
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        .highlight {
+            color: #0B63D0;
+            font-weight: 600;
+        }
+
+        .key-formula {
+            background: #e6f0fa;
+            border-left: 5px solid #0B63D0;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .diagram {
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .diagram svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: #0B63D0;
+            color: #fff;
+            padding: 10px 0;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        footer a {
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9em;
+        }
+
+        footer img {
+            width: 20px;
+            height: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            h2 {
+                font-size: 1.4em;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mathElements = document.querySelectorAll('.math');
+            mathElements.forEach(el => {
+                katex.render(el.textContent, el, { displayMode: el.classList.contains('display') });
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Oscillations Summary Notes</h1>
+
+        <details class="toc">
+            <summary>Table of Contents</summary>
+            <ul>
+                <li><a href="#sec5-1">5.1 Introduction</a></li>
+                <li><a href="#sec5-2">5.2 Explanation of Periodic Motion</a></li>
+                <li><a href="#sec5-3">5.3 Linear Simple Harmonic Motion (S.H.M.)</a></li>
+                <li><a href="#sec5-4">5.4 Differential Equation of S.H.M.</a></li>
+                <li><a href="#sec5-5">5.5 Acceleration (a), Velocity (v) and Displacement (x) of S.H.M.</a></li>
+                <li><a href="#sec5-6">5.6 Amplitude (A), Period (T) and Frequency (n) of S.H.M.</a></li>
+                <li><a href="#sec5-7">5.7 Reference Circle Method</a></li>
+                <li><a href="#sec5-8">5.8 Phase in S.H.M.</a></li>
+                <li><a href="#sec5-9">5.9 Graphical Representation of S.H.M.</a></li>
+                <li><a href="#sec5-10">5.10 Composition of Two S.H.M.s</a></li>
+                <li><a href="#sec5-11">5.11 Energy of a Particle Performing S.H.M.</a></li>
+                <li><a href="#sec5-12">5.12 Simple Pendulum</a></li>
+            </ul>
+        </details>
+
+        <section id="sec5-1">
+            <h2>5.1 Introduction</h2>
+            <ul>
+                <li><span class="highlight">Oscillation</span>: Repetitive to-and-fro or up-and-down motion repeating after a fixed interval, known as periodic motion.</li>
+                <li>Examples include cradle rocking, swing, clock pendulum, guitar strings, sewing machine needle, tuning fork prongs.</li>
+                <li><span class="highlight">Harmonic Motion</span>: Oscillatory motion represented by sine or cosine functions (harmonic functions).</li>
+                <li>Key concepts: Simple harmonic motion (S.H.M.), graphical representations, energy changes, damping, resonance.</li>
+            </ul>
+        </section>
+
+        <section id="sec5-2">
+            <h2>5.2 Explanation of Periodic Motion</h2>
+            <ul>
+                <li><span class="highlight">Periodic Motion</span>: Motion repeating after a definite time interval (period T); frequency n = 1/T.</li>
+                <li>Examples: Moon around Earth, planets around Sun, electrons around nucleus, uniform circular motion.</li>
+                <li><span class="highlight">Oscillatory Motion</span>: To-and-fro along the same path; periodic but not all periodic motions are oscillatory (e.g., circular motion is periodic but not oscillatory).</li>
+                <li><span class="highlight">Simple Harmonic Motion (S.H.M.)</span>: Simplest oscillatory motion; linear if path is straight, angular if arc of circle.</li>
+                <li>Restoring force: Force bringing body back to mean position.</li>
+            </ul>
+        </section>
+
+        <section id="sec5-3">
+            <h2>5.3 Linear Simple Harmonic Motion (S.H.M.)</h2>
+            <ul>
+                <li><span class="highlight">Definition</span>: Linear periodic motion where force/acceleration is directed toward mean position and proportional to displacement.</li>
+                <li>Restoring force: <span class="math">f = -kx</span> (Hooke's law), where k is force constant.</li>
+                <li>Acceleration: <span class="math">a = -\frac{k}{m}x</span>.</li>
+                <li>Conditions: Oscillation about fixed point, net force toward fixed point due to restoring force.</li>
+                <li>Harmonic: Expressed as single sine/cosine; non-harmonic: Combination of harmonics.</li>
+                <div class="key-formula">
+                    <span class="highlight">Key Formula</span>: <span class="math display">f = -kx</span>
+                </div>
+                <div class="diagram">
+                    <svg width="200" height="60" viewBox="0 0 200 60">
+                        <rect x="10" y="20" width="20" height="20" fill="#0B63D0"/>
+                        <path d="M30 30 H 150" stroke="#333" stroke-width="2" stroke-dasharray="5,5"/>
+                        <rect x="150" y="10" width="10" height="40" fill="#666"/>
+                        <text x="80" y="55" font-size="12">Spring-Mass System</text>
+                    </svg>
+                </div>
+            </ul>
+        </section>
+
+        <section id="sec5-4">
+            <h2>5.4 Differential Equation of S.H.M.</h2>
+            <ul>
+                <li><span class="highlight">Definition</span>: Second-order differential equation from Newton's second law for SHM.</li>
+                <li>Derivation: <span class="math">ma = -kx \implies \frac{d^2x}{dt^2} + \frac{k}{m}x = 0</span>.</li>
+                <li>Angular frequency: <span class="math">\omega = \sqrt{\frac{k}{m}}</span>.</li>
+                <li>Acceleration: <span class="math">a = -\omega^2 x</span>.</li>
+                <li>Velocity: <span class="math">v = \omega \sqrt{A^2 - x^2}</span>, derived by integrating acceleration equation.</li>
+                <div class="key-formula">
+                    <span class="highlight">Key Formula</span>: <span class="math display">\frac{d^2x}{dt^2} + \omega^2 x = 0</span>
+                </div>
+            </ul>
+        </section>
+
+        <section id="sec5-5">
+            <h2>5.5 Acceleration (a), Velocity (v) and Displacement (x) of S.H.M.</h2>
+            <ul>
+                <li><span class="highlight">Displacement</span>: <span class="math">x = A \sin(\omega t + \phi)</span> (general); from mean: <span class="math">x = A \sin \omega t</span>; from extreme: <span class="math">x = A \cos \omega t</span>.</li>
+                <li>Velocity: <span class="math">v = A \omega \cos(\omega t + \phi)</span>.</li>
+                <li>Acceleration: <span class="math">a = -A \omega^2 \sin(\omega t + \phi) = -\omega^2 x</span>.</li>
+                <li>Extremes: Displacement max/min ±A; velocity max Aω at mean, min 0 at extremes; acceleration max ω²A at extremes, min 0 at mean.</li>
+                <div class="key-formula">
+                    <span class="highlight">Key Formula</span>: <span class="math display">v = \omega \sqrt{A^2 - x^2}, \quad a = -\omega^2 x</span>
+                </div>
+            </ul>
+        </section>
+
+        <section id="sec5-6">
+            <h2>5.6 Amplitude (A), Period (T) and Frequency (n) of S.H.M.</h2>
+            <ul>
+                <li><span class="highlight">Amplitude</span>: Maximum displacement A.</li>
+                <li>Period: <span class="math">T = 2\pi / \omega = 2\pi \sqrt{m/k}</span>.</li>
+                <li>Frequency: <span class="math">n = 1/T = (1/(2\pi)) \sqrt{k/m}</span>.</li>
+                <li>Spring combinations: Series <span class="math">1/k_s = \sum 1/k_i</span>; parallel <span class="math">k_p = \sum k_i</span>.</li>
+                <div class="key-formula">
+                    <span class="highlight">Key Formula</span>: <span class="math display">T = 2\pi \sqrt{\frac{m}{k}}, \quad n = \frac{1}{2\pi} \sqrt{\frac{k}{m}}</span>
+                </div>
+                <div class="diagram">
+                    <svg width="150" height="60" viewBox="0 0 150 60">
+                        <path d="M10 30 H 140" stroke="#333" stroke-width="2" stroke-dasharray="5,5"/>
+                        <text x="70" y="55" font-size="12">Series/Parallel Springs</text>
+                    </svg>
+                </div>
+            </ul>
+        </section>
+
+        <section id="sec5-7">
+            <h2>5.7 Reference Circle Method</h2>
+            <ul>
+                <li><span class="highlight">Definition</span>: SHM as projection of uniform circular motion (UCM) on a diameter.</li>
+                <li>Displacement: <span class="math">y = r \sin(\omega t + \phi)</span> (r = A).</li>
+                <li>Velocity: <span class="math">v_y = r \omega \cos(\omega t + \phi)</span>.</li>
+                <li>Acceleration: <span class="math">a_y = -r \omega^2 \sin(\omega t + \phi)</span>.</li>
+                <li>Analogy: Projection of UCM quantities gives SHM equivalents.</li>
+                <div class="key-formula">
+                    <span class="highlight">Key Formula</span>: <span class="math display">x = A \sin(\omega t + \phi)</span>
+                </div>
+                <div class="diagram">
+                    <svg width="100" height="100" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="#333" stroke-width="2"/>
+                        <line x1="10" y1="50" x2="90" y1="50" stroke="#0B63D0" stroke-width="2"/>
+                        <circle cx="80" cy="50" r="3" fill="#0B63D0"/>
+                    </svg>
+                </div>
+            </ul>
+        </section>
+
+        <section id="sec5-8">
+            <h2>5.8 Phase in S.H.M.</h2>
+            <ul>
+                <li><span class="highlight">Phase</span>: State of oscillation given by angle <span class="math">\theta = \omega t + \phi</span>, indicating position, velocity direction, oscillation number.</li>
+                <li>Special cases: θ=0 (mean, positive direction); θ=π/2 (positive extreme); θ=π (mean, negative); θ=3π/2 (negative extreme).</li>
+                <li>Repeats every 2π for successive oscillations.</li>
+            </ul>
+        </section>
+
+        <section id="sec5-9">
+            <h2>5.9 Graphical Representation of S.H.M.</h2>
+            <ul>
+                <li><span class="highlight">Graphs</span>: Displacement (sine), velocity (cosine, π/2 phase shift), acceleration (sine, π phase shift with displacement).</li>
+                <li>Repeat every T or 2π radians.</li>
+                <li>Starting from mean: x = A sin ωt, v = A ω cos ωt, a = -A ω² sin ωt.</li>
+                <li>Starting from extreme: x = A cos ωt, v = -A ω sin ωt, a = -A ω² cos ωt.</li>
+                <div class="diagram">
+                    <svg width="200" height="60" viewBox="0 0 200 60">
+                        <path d="M10 30 S 50 10 100 30 S 150 50 190 30" stroke="#0B63D0" stroke-width="2"/>
+                        <text x="195" y="35" font-size="12">t</text>
+                    </svg>
+                </div>
+            </ul>
+        </section>
+
+        <section id="sec5-10">
+            <h2>5.10 Composition of Two S.H.M.s</h2>
+            <ul>
+                <li><span class="highlight">Superposition</span>: Two SHMs same period/path result in SHM with amplitude R, phase δ.</li>
+                <li>Resultant: <span class="math">x = R \sin(\omega t + \delta)</span>, R = √(A₁² + A₂² + 2A₁A₂ cos(φ₁ - φ₂)).</li>
+                <li>tan δ = (A₁ sin φ₁ + A₂ sin φ₂)/(A₁ cos φ₁ + A₂ cos φ₂).</li>
+                <li>Cases: In phase (R = A₁ + A₂); 90° out (R = √(A₁² + A₂²)); 180° out (R = |A₁ - A₂|).</li>
+                <div class="key-formula">
+                    <span class="highlight">Key Formula</span>: <span class="math display">R = \sqrt{A_1^2 + A_2^2 + 2 A_1 A_2 \cos(\phi_1 - \phi_2)}</span>
+                </div>
+            </ul>
+        </section>
+
+        <section id="sec5-11">
+            <h2>5.11 Energy of a Particle Performing S.H.M.</h2>
+            <ul>
+                <li><span class="highlight">Kinetic Energy (KE)</span>: <span class="math">\frac{1}{2} m v^2 = \frac{1}{2} m \omega^2 (A^2 - x^2)</span>, max at mean (½ m ω² A²).</li>
+                <li>Potential Energy (PE): <span class="math">\frac{1}{2} k x^2 = \frac{1}{2} m \omega^2 x^2</span>, max at extremes (½ m ω² A²).</li>
+                <li>Total Energy: <span class="math">E = \frac{1}{2} k A^2 = \frac{1}{2} m \omega^2 A^2</span>, conserved.</li>
+                <li>Proportional to m, A², n², k; inversely to T².</li>
+                <li>KE = PE at x = A/√2; energy varies between KE and PE.</li>
+                <div class="key-formula">
+                    <span class="highlight">Key Formula</span>: <span class="math display">E = \frac{1}{2} k A^2</span>
+                </div>
+                <div class="diagram">
+                    <svg width="200" height="60" viewBox="0 0 200 60">
+                        <path d="M10 50 Q 100 10 190 50" stroke="#0B63D0" stroke-width="2" fill="none"/>
+                        <path d="M10 50 Q 100 90 190 50" stroke="#333" stroke-width="2" fill="none"/>
+                        <text x="195" y="55" font-size="12">x</text>
+                    </svg>
+                </div>
+            </ul>
+        </section>
+
+        <section id="sec5-12">
+            <h2>5.12 Simple Pendulum</h2>
+            <ul>
+                <li><span class="highlight">Definition</span>: Heavy bob suspended by massless, inextensible string; oscillates with small angular amplitude θ.</li>
+                <li>Restoring torque: <span class="math">\tau = -mg L \sin \theta \approx -mg L \theta</span> (small θ).</li>
+                <li>Angular acceleration: <span class="math">\alpha = -\frac{g}{L} \theta</span>.</li>
+                <li>Period: <span class="math">T = 2\pi \sqrt{\frac{L}{g}}</span>, independent of mass/amplitude for small θ.</li>
+                <div class="key-formula">
+                    <span class="highlight">Key Formula</span>: <span class="math display">T = 2\pi \sqrt{\frac{L}{g}}</span>
+                </div>
+                <div class="diagram">
+                    <svg width="100" height="100" viewBox="0 0 100 100">
+                        <line x1="50" y1="10" x2="50" y2="90" stroke="#333" stroke-width="2"/>
+                        <circle cx="50" cy="90" r="8" fill="#0B63D0"/>
+                    </svg>
+                </div>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <a href="https://www.instagram.com/scie.nceanimator?utm_source=ig_web_button_share_sheet&igsh=MTllNWU1bmtydTJ3MQ==">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram"> 
+        </a>
+        <a href="https://whatsapp.com/channel/0029Vb5vGJp59PwYUO6GIn3G">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"> 
+        </a>
+        <a href="https://youtube.com/@meme__1004?si=IIrX5mtiv8hwpaTt">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/YouTube_icon_%282013-2017%29.png" alt="YouTube"> 
+        </a>
+    </footer>
+</body>
+</html>
